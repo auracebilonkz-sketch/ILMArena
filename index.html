@@ -1,0 +1,3030 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ILMArena - Islomiy Bilim O'yini</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a5c36;
+            --secondary: #d4af37;
+            --accent: #f7ef8a;
+            --dark: #0a3c2a;
+            --light: #e6f4e6;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.1);
+            --gradient: linear-gradient(135deg, #0a5c36 0%, #1b8a5a 100%);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--gradient);
+            color: var(--white);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            max-width: 480px;
+            margin: 0 auto;
+            position: relative;
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        /* Loading */
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeOut 0.5s ease 1.5s forwards;
+        }
+
+        @keyframes fadeOut {
+            to { opacity: 0; visibility: hidden; }
+        }
+
+        .logo-text {
+            font-family: 'Amiri', serif;
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Language Selector */
+        .language-selector {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+        }
+
+        .language-btn {
+            background: rgba(212, 175, 55, 0.3);
+            border: 2px solid var(--secondary);
+            color: var(--accent);
+            padding: 10px 15px;
+            border-radius: 25px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .language-btn:hover {
+            background: rgba(212, 175, 55, 0.5);
+            transform: scale(1.05);
+        }
+
+        .language-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(10, 60, 42, 0.95);
+            border: 2px solid var(--secondary);
+            border-radius: 15px;
+            margin-top: 10px;
+            min-width: 180px;
+            max-height: 400px;
+            overflow-y: auto;
+            backdrop-filter: blur(10px);
+            display: none;
+            z-index: 100;
+        }
+
+        .language-menu.active {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .lang-option {
+            padding: 12px 15px;
+            color: var(--light);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lang-option:hover {
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--accent);
+        }
+
+        .lang-option:last-child {
+            border-bottom: none;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-bottom: 2px solid var(--secondary);
+            position: sticky;
+            top: 0;
+            z-index: 99;
+        }
+
+        .logo {
+            font-family: 'Amiri', serif;
+            font-size: 2rem;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stats {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 20px;
+        }
+
+        /* Tap Section */
+        .asma-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .asma-circle {
+            width: 260px;
+            height: 260px;
+            margin: 0 auto 20px;
+            background: radial-gradient(circle, var(--secondary) 0%, var(--dark) 70%);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 
+                0 0 40px rgba(212, 175, 55, 0.6),
+                inset 0 0 40px rgba(255, 255, 255, 0.1);
+            border: 5px solid var(--accent);
+            transition: transform 0.1s;
+        }
+
+        .asma-circle:active {
+            transform: scale(0.95);
+        }
+
+        .asma-arabic {
+            font-family: 'Amiri', serif;
+            font-size: 3.5rem;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .asma-name {
+            font-size: 1.6rem;
+            color: var(--accent);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .asma-meaning {
+            font-size: 1rem;
+            color: var(--light);
+            max-width: 220px;
+            line-height: 1.4;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: var(--glass);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            color: var(--accent);
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--light);
+            font-size: 0.9rem;
+        }
+
+        /* Daily Challenge */
+        .daily-challenge {
+            background: rgba(212, 175, 55, 0.15);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 2px solid var(--secondary);
+        }
+
+        .challenge-title {
+            color: var(--accent);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .progress-container {
+            margin: 15px 0;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            border-radius: 5px;
+            width: 20%;
+            transition: width 0.5s;
+        }
+
+        .streak-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .streak-day {
+            background: rgba(10, 60, 42, 0.7);
+            border-radius: 10px;
+            padding: 10px 5px;
+            text-align: center;
+            font-size: 0.8rem;
+            border: 2px solid transparent;
+        }
+
+        .streak-day.active {
+            background: rgba(212, 175, 55, 0.3);
+            border-color: var(--secondary);
+        }
+
+        .streak-day.friday {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: var(--dark);
+            font-weight: bold;
+        }
+
+        /* Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 60, 42, 0.95);
+            backdrop-filter: blur(20px);
+            border-top: 2px solid var(--secondary);
+            z-index: 100;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .nav-items {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            padding: 10px 0;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--light);
+            padding: 8px 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 10px;
+            margin: 0 2px;
+        }
+
+        .nav-item.active {
+            color: var(--accent);
+            background: rgba(212, 175, 55, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .nav-icon {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+        }
+
+        .nav-label {
+            font-size: 0.7rem;
+            text-align: center;
+        }
+
+        /* Pages */
+        .page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            min-height: 100vh;
+            padding: 20px;
+            padding-bottom: 80px;
+            background: var(--gradient);
+            transform: translateX(100%);
+            transition: transform 0.4s ease;
+            overflow-y: auto;
+        }
+
+        .page.active {
+            transform: translateX(0);
+        }
+
+        .page-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: var(--secondary);
+            font-size: 1.5rem;
+            margin-right: 15px;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .page-title {
+            font-family: 'Amiri', serif;
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        /* Cards Categories */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .category-card {
+            background: rgba(10, 92, 54, 0.7);
+            border-radius: 20px;
+            padding: 25px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary);
+            box-shadow: var(--shadow);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .category-name {
+            font-size: 1.3rem;
+            color: var(--white);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .category-count {
+            font-size: 0.9rem;
+            color: var(--light);
+        }
+
+        /* Cards Display */
+        .cards-display {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .card-item {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-item.owned {
+            border-color: var(--secondary);
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(247, 239, 138, 0.05));
+        }
+
+        .card-item.locked {
+            opacity: 0.6;
+            filter: grayscale(0.7);
+        }
+
+        .card-header {
+            position: relative;
+        }
+
+        .card-level {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: var(--secondary);
+            color: var(--dark);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border: 2px solid var(--white);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin: 15px 0;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-symbol {
+            font-family: 'Amiri', serif;
+            font-size: 2.2rem;
+            color: var(--secondary);
+            margin: 10px 0;
+        }
+
+        .card-name {
+            font-size: 0.95rem;
+            color: var(--white);
+            margin: 8px 0;
+            font-weight: 600;
+            line-height: 1.2;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-details {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card-income {
+            font-size: 0.9rem;
+            color: var(--accent);
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .card-price {
+            font-size: 0.85rem;
+            color: var(--light);
+        }
+
+        /* Profile */
+        .profile-form {
+            background: var(--glass);
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 20px;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            color: var(--accent);
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 12px;
+            color: var(--white);
+            font-size: 1rem;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+
+        .save-btn {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: var(--dark);
+            border: none;
+            padding: 16px 30px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .save-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--gradient);
+            border-radius: 25px;
+            padding: 30px;
+            max-width: 400px;
+            width: 100%;
+            border: 3px solid var(--secondary);
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: var(--secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: var(--dark);
+            padding: 15px 25px;
+            border-radius: 12px;
+            font-weight: bold;
+            z-index: 1001;
+            box-shadow: var(--shadow);
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .notification.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .app-container {
+                padding-bottom: 70px;
+            }
+            
+            .asma-circle {
+                width: 240px;
+                height: 240px;
+            }
+            
+            .asma-arabic {
+                font-size: 3rem;
+            }
+            
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-items {
+                grid-template-columns: repeat(3, 2fr);
+            }
+            
+            .nav-label {
+                font-size: 0.65rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading -->
+    <div class="splash-screen">
+        <div class="logo-text">
+            <i class="fas fa-star-and-crescent"></i> ILMArena
+        </div>
+        <div style="color: var(--light); margin-top: 20px;" id="loadingText">Islomiy Bilim O'yini</div>
+        <div style="width: 200px; height: 4px; background: rgba(255,255,255,0.2); border-radius: 2px; margin-top: 30px; overflow: hidden;">
+            <div style="height: 100%; background: linear-gradient(90deg, var(--secondary), var(--accent)); border-radius: 2px; width: 0%; animation: load 1.5s ease forwards;"></div>
+        </div>
+    </div>
+
+    <!-- Language Selector -->
+    <div class="language-selector">
+        <div class="language-btn" onclick="toggleLanguageMenu()">
+            <i class="fas fa-globe"></i>
+            <span id="currentLang">UZ</span>
+        </div>
+        <div class="language-menu" id="languageMenu">
+            <!-- 15 ta til quyida JavaScript orqali yaratiladi -->
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <!-- Card Modal -->
+    <div class="modal-overlay" id="cardModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeCardModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div style="text-align: center; margin-bottom: 25px;">
+                <div id="modalIcon" style="font-size: 3rem; color: var(--secondary); margin-bottom: 15px;">الله</div>
+                <div id="modalName" style="font-size: 1.8rem; color: var(--accent); margin-bottom: 10px;">Alloh</div>
+                <div id="modalMeaning" style="color: var(--light); font-size: 1.1rem;">Yagona, barcha narsalarning egasi</div>
+            </div>
+            
+            <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 20px; margin-bottom: 25px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                    <span style="color: var(--light);" id="modalLevelLabel">Darajasi:</span>
+                    <span id="modalLevel" style="color: var(--accent); font-weight: bold;">Level 1</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                    <span style="color: var(--light);" id="modalIncomeLabel">Passiv daromad:</span>
+                    <span id="modalIncome" style="color: var(--accent); font-weight: bold;">+10/soat</span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                    <span style="color: var(--light);" id="modalNextLabel">Keyingi daraja:</span>
+                    <span id="modalNextPrice" style="color: var(--light);">1,300 savob</span>
+                </div>
+            </div>
+            
+            <button class="save-btn" onclick="upgradeCard()" id="modalActionBtn">
+                <i class="fas fa-arrow-up"></i> <span id="modalActionText">Darajani Oshirish</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div class="app-container" style="display: none;" id="appContainer">
+        <!-- Home Page -->
+        <div class="page active" id="homePage">
+            <!-- Header -->
+            <header class="header">
+                <div class="logo">
+                    <i class="fas fa-star-and-crescent"></i> ILMArena
+                </div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <i class="fas fa-coins"></i>
+                        <span id="totalRewards">12,500</span>
+                    </div>
+                    <div class="stat-item" onclick="openPage('profilePage')">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Asma Display -->
+                <section class="asma-section">
+                    <div class="asma-circle" onclick="tapAsma()">
+                        <div class="asma-arabic" id="asmaArabic">الله</div>
+                        <div class="asma-name" id="asmaName">Alloh</div>
+                        <div class="asma-meaning" id="asmaMeaning">Yagona, barcha narsalarning egasi</div>
+                    </div>
+                    <div style="color: var(--light); margin-top: 10px;">
+                        <span id="todayLabel">Bugun:</span> <span id="todayTaps" style="color: var(--accent); font-weight: bold;">1,000</span> / 5,000
+                    </div>
+                </section>
+
+                <!-- Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="passiveIncome">150/soat</div>
+                        <div class="stat-label" id="passiveIncomeLabel">Passiv daromad</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="cardsCount">8</div>
+                        <div class="stat-label" id="cardsCountLabel">Kartalar</div>
+                    </div>
+                </div>
+
+                <!-- Daily Challenge -->
+                <div class="daily-challenge">
+                    <div class="challenge-title" id="dailyChallengeTitle">Kunlik 5000 Kalima</div>
+                    
+                    <div class="progress-container">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <span style="color: var(--light); font-size: 0.9rem;" id="progressLabel">Progress</span>
+                            <span id="progressPercent" style="color: var(--accent); font-weight: bold;">20%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill" style="width: 20%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="streak-days">
+                        <div class="streak-day" id="day1">1-kun<br><small>+10k</small></div>
+                        <div class="streak-day" id="day2">2-kun<br><small>+20k</small></div>
+                        <div class="streak-day" id="day3">3-kun<br><small>+30k</small></div>
+                        <div class="streak-day active" id="day4">4-kun<br><small>+40k</small></div>
+                        <div class="streak-day friday" id="day5">JUMA<br><small>+100k</small></div>
+                        <div class="streak-day" id="day6">6-kun<br><small>+50k</small></div>
+                        <div class="streak-day" id="day7">7-kun<br><small>+60k</small></div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="categories-grid">
+                    <div class="category-card" onclick="openPage('cardsPage')">
+                        <div class="category-icon"><i class="fas fa-gem"></i></div>
+                        <div class="category-name" id="cardsCategory">Kartalar</div>
+                        <div class="category-count" id="cardsCountSmall">8/142 ta</div>
+                    </div>
+                    <div class="category-card" onclick="openPage('friendsPage')">
+                        <div class="category-icon"><i class="fas fa-user-friends"></i></div>
+                        <div class="category-name" id="friendsCategory">Do'stlar</div>
+                        <div class="category-count" id="friendsCount">3 taklif</div>
+                    </div>
+                    <div class="category-card" onclick="openPage('exchangePage')">
+                        <div class="category-icon"><i class="fas fa-exchange-alt"></i></div>
+                        <div class="category-name" id="exchangeCategory">Almashinuv</div>
+                        <div class="category-count" id="exchangeCount">4 mahsulot</div>
+                    </div>
+                    <div class="category-card" onclick="openPage('earnPage')">
+                        <div class="category-icon"><i class="fas fa-coins"></i></div>
+                        <div class="category-name" id="earnCategory">Qo'shimcha</div>
+                        <div class="category-count" id="earnCount">6 vazifa</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cards Page -->
+        <div class="page" id="cardsPage">
+            <div class="page-header">
+                <button class="back-btn" onclick="goHome()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2 class="page-title" id="cardsPageTitle">Kartalar</h2>
+            </div>
+
+            <div class="main-content">
+                <!-- Categories -->
+                <div class="categories-grid">
+                    <div class="category-card" onclick="showCategory('asma')">
+                        <div class="category-icon"><i class="fas fa-star-and-crescent"></i></div>
+                        <div class="category-name" id="asmaCategoryName">99 Ism</div>
+                        <div class="category-count" id="asmaCategoryCount">5/99 karta</div>
+                    </div>
+                    <div class="category-card" onclick="showCategory('prophets')">
+                        <div class="category-icon"><i class="fas fa-user"></i></div>
+                        <div class="category-name" id="prophetsCategoryName">Payg'ambarlar</div>
+                        <div class="category-count" id="prophetsCategoryCount">2/25 karta</div>
+                    </div>
+                    <div class="category-card" onclick="showCategory('books')">
+                        <div class="category-icon"><i class="fas fa-book-quran"></i></div>
+                        <div class="category-name" id="booksCategoryName">Muqaddas Kitoblar</div>
+                        <div class="category-count" id="booksCategoryCount">1/4 karta</div>
+                    </div>
+                    <div class="category-card" onclick="showCategory('quran')">
+                        <div class="category-icon"><i class="fas fa-quran"></i></div>
+                        <div class="category-name" id="quranCategoryName">Qur'on Suyalari</div>
+                        <div class="category-count" id="quranCategoryCount">0/114 karta</div>
+                    </div>
+                </div>
+
+                <!-- Cards Display -->
+                <div class="cards-display" id="cardsDisplay">
+                    <h3 style="color: var(--accent); margin: 20px 0 15px 0;" id="categoryTitle"></h3>
+                    <div class="cards-container" id="cardsList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div class="page" id="profilePage">
+            <div class="page-header">
+                <button class="back-btn" onclick="goHome()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2 class="page-title" id="profilePageTitle">Profilim</h2>
+            </div>
+
+            <div class="main-content">
+                <div class="profile-form">
+                    <form id="profileForm">
+                        <div class="form-group">
+                            <label class="form-label" id="fullNameLabel">Ism va Familiya</label>
+                            <input type="text" class="form-input" id="fullName" placeholder="Ismingizni kiriting">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" id="nicknameLabel">Nik Name</label>
+                            <input type="text" class="form-input" id="nickname" placeholder="Nik name kiriting">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" id="emailLabel">Email Manzil</label>
+                            <input type="email" class="form-input" id="email" placeholder="email@example.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" id="phoneLabel">Telefon Raqam</label>
+                            <input type="tel" class="form-input" id="phone" placeholder="+998 90 123 45 67">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" id="regionLabel">Mintaqa</label>
+                            <select class="form-input" id="region">
+                                <option value="" id="selectRegion">Tanlang</option>
+                                <option value="tashkent">Toshkent</option>
+                                <option value="samarkand">Samarqand</option>
+                                <option value="bukhara">Buxoro</option>
+                                <option value="khiva">Xiva</option>
+                                <option value="andijan">Andijon</option>
+                            </select>
+                        </div>
+                        
+                        <button type="button" class="save-btn" onclick="saveProfile()">
+                            <i class="fas fa-save"></i> <span id="saveProfileText">Profilni Saqlash</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Friends Page -->
+        <div class="page" id="friendsPage">
+            <div class="page-header">
+                <button class="back-btn" onclick="goHome()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2 class="page-title" id="friendsPageTitle">Do'stlar</h2>
+            </div>
+
+            <div class="main-content">
+                <div class="profile-form">
+                    <h3 style="color: var(--accent); margin-bottom: 20px; text-align: center;" id="referralTitle">Taklif kodingiz</h3>
+                    <div style="background: rgba(0,0,0,0.2); padding: 20px; border-radius: 15px; margin-bottom: 25px; text-align: center;">
+                        <div style="font-size: 1.8rem; color: var(--accent); letter-spacing: 2px; font-weight: bold; margin-bottom: 10px;">ILM-7X9A-2024</div>
+                        <div style="color: var(--light);" id="referralDesc">Har bir taklif uchun 5,000 savob</div>
+                    </div>
+                    
+                    <button class="save-btn" onclick="copyReferralCode()">
+                        <i class="fas fa-copy"></i> <span id="copyCodeText">Kodni nusxalash</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Exchange Page -->
+        <div class="page" id="exchangePage">
+            <div class="page-header">
+                <button class="back-btn" onclick="goHome()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2 class="page-title" id="exchangePageTitle">Almashinuv</h2>
+            </div>
+
+            <div class="main-content">
+                <div class="categories-grid" id="exchangeItems">
+                    <!-- JavaScript orqali yaratiladi -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Earn Page -->
+        <div class="page" id="earnPage">
+            <div class="page-header">
+                <button class="back-btn" onclick="goHome()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2 class="page-title" id="earnPageTitle">Qo'shimcha Topish</h2>
+            </div>
+
+            <div class="main-content">
+                <div class="cards-container" id="tasksList">
+                    <!-- JavaScript orqali yaratiladi -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="bottom-nav">
+            <div class="nav-items">
+                <div class="nav-item active" onclick="openPage('homePage')">
+                    <div class="nav-icon"><i class="fas fa-home"></i></div>
+                    <div class="nav-label" id="navHome">Bosh</div>
+                </div>
+                <div class="nav-item" onclick="openPage('exchangePage')">
+                    <div class="nav-icon"><i class="fas fa-exchange-alt"></i></div>
+                    <div class="nav-label" id="navExchange">Almash</div>
+                </div>
+                <div class="nav-item" onclick="openPage('cardsPage')">
+                    <div class="nav-icon"><i class="fas fa-gem"></i></div>
+                    <div class="nav-label" id="navCards">Kartalar</div>
+                </div>
+                <div class="nav-item" onclick="openPage('friendsPage')">
+                    <div class="nav-icon"><i class="fas fa-user-friends"></i></div>
+                    <div class="nav-label" id="navFriends">Do'stlar</div>
+                </div>
+                <div class="nav-item" onclick="openPage('earnPage')">
+                    <div class="nav-icon"><i class="fas fa-coins"></i></div>
+                    <div class="nav-label" id="navEarn">Topish</div>
+                </div>
+                <div class="nav-item" onclick="openPage('profilePage')">
+                    <div class="nav-icon"><i class="fas fa-user"></i></div>
+                    <div class="nav-label" id="navProfile">Profil</div>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <script>
+        // Game Data
+        const gameData = {
+            totalRewards: 12500,
+            todayTaps: 1000,
+            dailyGoal: 5000,
+            passiveIncome: 150,
+            friendsCount: 3,
+            currentStreak: 4,
+            profile: {
+                fullName: "",
+                nickname: "",
+                email: "",
+                phone: "",
+                region: ""
+            },
+            currentAsmaIndex: 0,
+            selectedCard: null,
+            currentLanguage: 'uz'
+        };
+
+        // 15 ta til uchun to'liq tarjimalar (SOAT uchun ham tarjima qo'shdim)
+        const translations = {
+            uz: {
+                // Umumiy
+                appName: "ILMArena - Islomiy Bilim O'yini",
+                loadingText: "Islomiy Bilim O'yini",
+                
+                // Navigation
+                home: "Bosh",
+                exchange: "Almash",
+                cards: "Kartalar",
+                friends: "Do'stlar",
+                earn: "Topish",
+                profile: "Profil",
+                
+                // Stats
+                totalRewards: "Jami Savoblar",
+                todayTaps: "Bugun Topilgan",
+                passiveIncome: "Passiv daromad",
+                cardsCount: "Kartalar",
+                today: "Bugun:",
+                hour: "soat", // YANGI: Soat uchun tarjima
+                
+                // Pages
+                cardsTitle: "Kartalar",
+                profileTitle: "Profilim",
+                friendsTitle: "Do'stlar",
+                exchangeTitle: "Almashinuv",
+                earnTitle: "Qo'shimcha Topish",
+                
+                // Profile Form
+                fullName: "Ism va Familiya",
+                nickname: "Nik Name",
+                email: "Email Manzil",
+                phone: "Telefon Raqam",
+                region: "Mintaqa",
+                save: "Saqlash",
+                selectRegion: "Tanlang",
+                
+                // Cards Categories
+                asmaCategory: "Allohning 99 Ismi",
+                prophetsCategory: "Payg'ambarlar",
+                booksCategory: "Muqaddas Kitoblar",
+                quranCategory: "Qur'on Suyalari",
+                
+                // Daily Challenge
+                dailyChallenge: "Kunlik 5000 Kalima",
+                progress: "Progress",
+                day1: "1-kun",
+                day2: "2-kun",
+                day3: "3-kun",
+                day4: "4-kun",
+                day5: "JUMA",
+                day6: "6-kun",
+                day7: "7-kun",
+                
+                // Other
+                referralTitle: "Taklif kodingiz",
+                referralDesc: "Har bir taklif uchun 5,000 savob",
+                copyCode: "Kodni nusxalash",
+                
+                // Modal
+                level: "Darajasi:",
+                income: "Passiv daromad:",
+                nextLevel: "Keyingi daraja:",
+                upgradeBtn: "Darajani Oshirish",
+                buyBtn: "Sotib Olish",
+                
+                // Categories
+                cardsCategory: "Kartalar",
+                friendsCategory: "Do'stlar",
+                exchangeCategory: "Almashinuv",
+                earnCategory: "Qo'shimcha",
+                
+                // Exchange Items (YANGI)
+                charityCertificate: "Xayriya sertifikati",
+                islamicEbook: "Islomiy e-kitob",
+                virtualPrayerRug: "Virtual namozlik",
+                goldenBadge: "Oltin ramz",
+                silverBadge: "Kumush ramz",
+                bronzeBadge: "Bronza ramz",
+                
+                // Tasks (YANGI)
+                readLesson: "Darslik o'qish",
+                watchVideo: "Video tomosha",
+                takeTest: "Test topshirish",
+                inviteFriend: "Do'st taklif qilish",
+                dailyGoal: "Kunlik maqsadni bajarish",
+                weeklyStreak: "Haftalik streak"
+            },
+            en: {
+                appName: "ILMArena - Islamic Knowledge Game",
+                loadingText: "Islamic Knowledge Game",
+                home: "Home",
+                exchange: "Exchange",
+                cards: "Cards",
+                friends: "Friends",
+                earn: "Earn",
+                profile: "Profile",
+                totalRewards: "Total Rewards",
+                todayTaps: "Today's Taps",
+                passiveIncome: "Passive Income",
+                cardsCount: "Cards",
+                today: "Today:",
+                hour: "hour",
+                cardsTitle: "Cards",
+                profileTitle: "My Profile",
+                friendsTitle: "Friends",
+                exchangeTitle: "Exchange",
+                earnTitle: "Earn More",
+                fullName: "Full Name",
+                nickname: "Nickname",
+                email: "Email Address",
+                phone: "Phone Number",
+                region: "Region",
+                save: "Save",
+                selectRegion: "Select",
+                asmaCategory: "99 Names of Allah",
+                prophetsCategory: "Prophets",
+                booksCategory: "Holy Books",
+                quranCategory: "Quran Chapters",
+                dailyChallenge: "Daily 5000 Dhikr",
+                progress: "Progress",
+                day1: "Day 1",
+                day2: "Day 2",
+                day3: "Day 3",
+                day4: "Day 4",
+                day5: "FRIDAY",
+                day6: "Day 6",
+                day7: "Day 7",
+                referralTitle: "Your Referral Code",
+                referralDesc: "5,000 rewards for each referral",
+                copyCode: "Copy Code",
+                level: "Level:",
+                income: "Passive income:",
+                nextLevel: "Next level:",
+                upgradeBtn: "Upgrade Level",
+                buyBtn: "Buy Card",
+                cardsCategory: "Cards",
+                friendsCategory: "Friends",
+                exchangeCategory: "Exchange",
+                earnCategory: "Earn More",
+                charityCertificate: "Charity Certificate",
+                islamicEbook: "Islamic E-book",
+                virtualPrayerRug: "Virtual Prayer Rug",
+                goldenBadge: "Golden Badge",
+                silverBadge: "Silver Badge",
+                bronzeBadge: "Bronze Badge",
+                readLesson: "Read Lesson",
+                watchVideo: "Watch Video",
+                takeTest: "Take Test",
+                inviteFriend: "Invite Friend",
+                dailyGoal: "Complete Daily Goal",
+                weeklyStreak: "Weekly Streak"
+            },
+            ar: {
+                appName: "ILMArena - لعبة المعرفة الإسلامية",
+                loadingText: "لعبة المعرفة الإسلامية",
+                home: "الرئيسية",
+                exchange: "التبادل",
+                cards: "البطاقات",
+                friends: "الأصدقاء",
+                earn: "كسب",
+                profile: "الملف",
+                totalRewards: "إجمالي المكافآت",
+                todayTaps: "النقرات اليوم",
+                passiveIncome: "الدخل السلبي",
+                cardsCount: "البطاقات",
+                today: "اليوم:",
+                hour: "ساعة",
+                cardsTitle: "البطاقات",
+                profileTitle: "ملفي",
+                friendsTitle: "الأصدقاء",
+                exchangeTitle: "التبادل",
+                earnTitle: "كسب المزيد",
+                fullName: "الاسم الكامل",
+                nickname: "اللقب",
+                email: "البريد الإلكتروني",
+                phone: "رقم الهاتف",
+                region: "المنطقة",
+                save: "حفظ",
+                selectRegion: "اختر",
+                asmaCategory: "أسماء الله الحسنى",
+                prophetsCategory: "الأنبياء",
+                booksCategory: "الكتب المقدسة",
+                quranCategory: "سور القرآن",
+                dailyChallenge: "5000 ذكر يومي",
+                progress: "التقدم",
+                day1: "اليوم 1",
+                day2: "اليوم 2",
+                day3: "اليوم 3",
+                day4: "اليوم 4",
+                day5: "الجمعة",
+                day6: "اليوم 6",
+                day7: "اليوم 7",
+                referralTitle: "رمز الإحالة",
+                referralDesc: "5000 مكافأة لكل إحالة",
+                copyCode: "نسخ الرمز",
+                level: "المستوى:",
+                income: "الدخل السلبي:",
+                nextLevel: "المستوى التالي:",
+                upgradeBtn: "ترقية المستوى",
+                buyBtn: "شراء البطاقة",
+                cardsCategory: "البطاقات",
+                friendsCategory: "الأصدقاء",
+                exchangeCategory: "التبادل",
+                earnCategory: "كسب المزيد",
+                charityCertificate: "شهادة خيرية",
+                islamicEbook: "كتاب إلكتروني إسلامي",
+                virtualPrayerRug: "سجادة صلاة افتراضية",
+                goldenBadge: "شارة ذهبية",
+                silverBadge: "شارة فضية",
+                bronzeBadge: "شارة برونزية",
+                readLesson: "قراءة الدرس",
+                watchVideo: "مشاهدة الفيديو",
+                takeTest: "إجراء الاختبار",
+                inviteFriend: "دعوة صديق",
+                dailyGoal: "إكمال الهدف اليومي",
+                weeklyStreak: "سلسلة أسبوعية"
+            },
+            ru: {
+                appName: "ILMArena - Исламская игра знаний",
+                loadingText: "Исламская игра знаний",
+                home: "Главная",
+                exchange: "Обмен",
+                cards: "Карточки",
+                friends: "Друзья",
+                earn: "Заработок",
+                profile: "Профиль",
+                totalRewards: "Всего наград",
+                todayTaps: "Нажатий сегодня",
+                passiveIncome: "Пассивный доход",
+                cardsCount: "Карточки",
+                today: "Сегодня:",
+                hour: "час",
+                cardsTitle: "Карточки",
+                profileTitle: "Мой профиль",
+                friendsTitle: "Друзья",
+                exchangeTitle: "Обмен",
+                earnTitle: "Заработок",
+                fullName: "Полное имя",
+                nickname: "Никнейм",
+                email: "Электронная почта",
+                phone: "Телефон",
+                region: "Регион",
+                save: "Сохранить",
+                selectRegion: "Выберите",
+                asmaCategory: "99 Имен Аллаха",
+                prophetsCategory: "Пророки",
+                booksCategory: "Священные книги",
+                quranCategory: "Суры Корана",
+                dailyChallenge: "5000 Зикр в день",
+                progress: "Прогресс",
+                day1: "День 1",
+                day2: "День 2",
+                day3: "День 3",
+                day4: "День 4",
+                day5: "ПЯТНИЦА",
+                day6: "День 6",
+                day7: "День 7",
+                referralTitle: "Ваш реферальный код",
+                referralDesc: "5000 наград за каждого реферала",
+                copyCode: "Копировать код",
+                level: "Уровень:",
+                income: "Пассивный доход:",
+                nextLevel: "Следующий уровень:",
+                upgradeBtn: "Повысить уровень",
+                buyBtn: "Купить карточку",
+                cardsCategory: "Карточки",
+                friendsCategory: "Друзья",
+                exchangeCategory: "Обмен",
+                earnCategory: "Заработок",
+                charityCertificate: "Сертификат благотворительности",
+                islamicEbook: "Исламская электронная книга",
+                virtualPrayerRug: "Виртуальный молитвенный коврик",
+                goldenBadge: "Золотой значок",
+                silverBadge: "Серебряный значок",
+                bronzeBadge: "Бронзовый значок",
+                readLesson: "Чтение урока",
+                watchVideo: "Просмотр видео",
+                takeTest: "Пройти тест",
+                inviteFriend: "Пригласить друга",
+                dailyGoal: "Выполнить дневную цель",
+                weeklyStreak: "Еженедельная серия"
+            },
+            tr: {
+                appName: "ILMArena - İslami Bilgi Oyunu",
+                loadingText: "İslami Bilgi Oyunu",
+                home: "Ana Sayfa",
+                exchange: "Değişim",
+                cards: "Kartlar",
+                friends: "Arkadaşlar",
+                earn: "Kazanç",
+                profile: "Profil",
+                totalRewards: "Toplam Ödüller",
+                todayTaps: "Bugünkü Tıklar",
+                passiveIncome: "Pasif Gelir",
+                cardsCount: "Kartlar",
+                today: "Bugün:",
+                hour: "saat",
+                cardsTitle: "Kartlar",
+                profileTitle: "Profilim",
+                friendsTitle: "Arkadaşlar",
+                exchangeTitle: "Değişim",
+                earnTitle: "Daha Fazla Kazan",
+                fullName: "Tam Ad",
+                nickname: "Takma Ad",
+                email: "E-posta Adresi",
+                phone: "Telefon Numarası",
+                region: "Bölge",
+                save: "Kaydet",
+                selectRegion: "Seçiniz",
+                asmaCategory: "Allah'ın 99 İsmi",
+                prophetsCategory: "Peygamberler",
+                booksCategory: "Kutsal Kitaplar",
+                quranCategory: "Kuran Sureleri",
+                dailyChallenge: "Günlük 5000 Zikir",
+                progress: "İlerleme",
+                day1: "1. Gün",
+                day2: "2. Gün",
+                day3: "3. Gün",
+                day4: "4. Gün",
+                day5: "CUMA",
+                day6: "6. Gün",
+                day7: "7. Gün",
+                referralTitle: "Davet Kodunuz",
+                referralDesc: "Her davet için 5,000 ödül",
+                copyCode: "Kodu Kopyala",
+                level: "Seviye:",
+                income: "Pasif gelir:",
+                nextLevel: "Sonraki seviye:",
+                upgradeBtn: "Seviyeyi Yükselt",
+                buyBtn: "Kart Satın Al",
+                cardsCategory: "Kartlar",
+                friendsCategory: "Arkadaşlar",
+                exchangeCategory: "Değişim",
+                earnCategory: "Kazanç",
+                charityCertificate: "Hayır Sertifikası",
+                islamicEbook: "İslami E-kitap",
+                virtualPrayerRug: "Sanal Namazlık",
+                goldenBadge: "Altın Rozet",
+                silverBadge: "Gümüş Rozet",
+                bronzeBadge: "Bronz Rozet",
+                readLesson: "Ders Oku",
+                watchVideo: "Video İzle",
+                takeTest: "Test Çöz",
+                inviteFriend: "Arkadaş Davet Et",
+                dailyGoal: "Günlük Hedefi Tamamla",
+                weeklyStreak: "Haftalık Seri"
+            },
+            fr: {
+                appName: "ILMArena - Jeu de Connaissance Islamique",
+                loadingText: "Jeu de Connaissance Islamique",
+                home: "Accueil",
+                exchange: "Échange",
+                cards: "Cartes",
+                friends: "Amis",
+                earn: "Gagner",
+                profile: "Profil",
+                totalRewards: "Récompenses Totales",
+                todayTaps: "Taps d'Aujourd'hui",
+                passiveIncome: "Revenu Passif",
+                cardsCount: "Cartes",
+                today: "Aujourd'hui:",
+                hour: "heure",
+                cardsTitle: "Cartes",
+                profileTitle: "Mon Profil",
+                friendsTitle: "Amis",
+                exchangeTitle: "Échange",
+                earnTitle: "Gagner Plus",
+                fullName: "Nom Complet",
+                nickname: "Surnom",
+                email: "Adresse Email",
+                phone: "Numéro de Téléphone",
+                region: "Région",
+                save: "Sauvegarder",
+                selectRegion: "Sélectionner",
+                asmaCategory: "99 Noms d'Allah",
+                prophetsCategory: "Prophètes",
+                booksCategory: "Livres Sacrés",
+                quranCategory: "Sourates du Coran",
+                dailyChallenge: "5000 Dhikr Quotidien",
+                progress: "Progrès",
+                day1: "Jour 1",
+                day2: "Jour 2",
+                day3: "Jour 3",
+                day4: "Jour 4",
+                day5: "VENDREDI",
+                day6: "Jour 6",
+                day7: "Jour 7",
+                referralTitle: "Votre Code de Parrainage",
+                referralDesc: "5,000 récompenses par parrainage",
+                copyCode: "Copier le Code",
+                level: "Niveau:",
+                income: "Revenu passif:",
+                nextLevel: "Niveau suivant:",
+                upgradeBtn: "Améliorer le Niveau",
+                buyBtn: "Acheter la Carte",
+                cardsCategory: "Cartes",
+                friendsCategory: "Amis",
+                exchangeCategory: "Échange",
+                earnCategory: "Gagner Plus",
+                charityCertificate: "Certificat de Charité",
+                islamicEbook: "Livre Électronique Islamique",
+                virtualPrayerRug: "Tapis de Prière Virtuel",
+                goldenBadge: "Badge d'Or",
+                silverBadge: "Badge d'Argent",
+                bronzeBadge: "Badge de Bronze",
+                readLesson: "Lire la Leçon",
+                watchVideo: "Regarder la Vidéo",
+                takeTest: "Passer le Test",
+                inviteFriend: "Inviter un Ami",
+                dailyGoal: "Terminer l'Objectif Quotidien",
+                weeklyStreak: "Série Hebdomadaire"
+            },
+            es: {
+                appName: "ILMArena - Juego de Conocimiento Islámico",
+                loadingText: "Juego de Conocimiento Islámico",
+                home: "Inicio",
+                exchange: "Intercambio",
+                cards: "Cartas",
+                friends: "Amigos",
+                earn: "Ganar",
+                profile: "Perfil",
+                totalRewards: "Recompensas Totales",
+                todayTaps: "Toques de Hoy",
+                passiveIncome: "Ingreso Pasivo",
+                cardsCount: "Cartas",
+                today: "Hoy:",
+                hour: "hora",
+                cardsTitle: "Cartas",
+                profileTitle: "Mi Perfil",
+                friendsTitle: "Amigos",
+                exchangeTitle: "Intercambio",
+                earnTitle: "Ganar Más",
+                fullName: "Nombre Completo",
+                nickname: "Apodo",
+                email: "Correo Electrónico",
+                phone: "Número de Teléfono",
+                region: "Región",
+                save: "Guardar",
+                selectRegion: "Seleccionar",
+                asmaCategory: "99 Nombres de Alá",
+                prophetsCategory: "Profetas",
+                booksCategory: "Libros Sagrados",
+                quranCategory: "Suras del Corán",
+                dailyChallenge: "5000 Dhikr Diario",
+                progress: "Progreso",
+                day1: "Día 1",
+                day2: "Día 2",
+                day3: "Día 3",
+                day4: "Día 4",
+                day5: "VIERNES",
+                day6: "Día 6",
+                day7: "Día 7",
+                referralTitle: "Tu Código de Referido",
+                referralDesc: "5,000 recompensas por referido",
+                copyCode: "Copiar Código",
+                level: "Nivel:",
+                income: "Ingreso pasivo:",
+                nextLevel: "Siguiente nivel:",
+                upgradeBtn: "Mejorar Nivel",
+                buyBtn: "Comprar Carta",
+                cardsCategory: "Cartas",
+                friendsCategory: "Amigos",
+                exchangeCategory: "Intercambio",
+                earnCategory: "Ganar Más",
+                charityCertificate: "Certificado de Caridad",
+                islamicEbook: "Libro Electrónico Islámico",
+                virtualPrayerRug: "Alfombra de Oración Virtual",
+                goldenBadge: "Insignia Dorada",
+                silverBadge: "Insignia Plateada",
+                bronzeBadge: "Insignia de Bronce",
+                readLesson: "Leer Lección",
+                watchVideo: "Ver Video",
+                takeTest: "Realizar Test",
+                inviteFriend: "Invitar Amigo",
+                dailyGoal: "Completar Meta Diaria",
+                weeklyStreak: "Racha Semanal"
+            },
+            de: {
+                appName: "ILMArena - Islamisches Wissen Spiel",
+                loadingText: "Islamisches Wissen Spiel",
+                home: "Start",
+                exchange: "Austausch",
+                cards: "Karten",
+                friends: "Freunde",
+                earn: "Verdienen",
+                profile: "Profil",
+                totalRewards: "Gesamtbelohnungen",
+                todayTaps: "Heutige Taps",
+                passiveIncome: "Passives Einkommen",
+                cardsCount: "Karten",
+                today: "Heute:",
+                hour: "Stunde",
+                cardsTitle: "Karten",
+                profileTitle: "Mein Profil",
+                friendsTitle: "Freunde",
+                exchangeTitle: "Austausch",
+                earnTitle: "Mehr Verdienen",
+                fullName: "Vollständiger Name",
+                nickname: "Spitzname",
+                email: "E-Mail-Adresse",
+                phone: "Telefonnummer",
+                region: "Region",
+                save: "Speichern",
+                selectRegion: "Auswählen",
+                asmaCategory: "99 Namen Allahs",
+                prophetsCategory: "Propheten",
+                booksCategory: "Heilige Bücher",
+                quranCategory: "Koran-Kapitel",
+                dailyChallenge: "Tägliche 5000 Dhikr",
+                progress: "Fortschritt",
+                day1: "Tag 1",
+                day2: "Tag 2",
+                day3: "Tag 3",
+                day4: "Tag 4",
+                day5: "FREITAG",
+                day6: "Tag 6",
+                day7: "Tag 7",
+                referralTitle: "Ihr Empfehlungscode",
+                referralDesc: "5,000 Belohnungen pro Empfehlung",
+                copyCode: "Code kopieren",
+                level: "Stufe:",
+                income: "Passives Einkommen:",
+                nextLevel: "Nächste Stufe:",
+                upgradeBtn: "Stufe verbessern",
+                buyBtn: "Karte kaufen",
+                cardsCategory: "Karten",
+                friendsCategory: "Freunde",
+                exchangeCategory: "Austausch",
+                earnCategory: "Verdienen",
+                charityCertificate: "Wohltätigkeitszertifikat",
+                islamicEbook: "Islamisches E-Book",
+                virtualPrayerRug: "Virtueller Gebetsteppich",
+                goldenBadge: "Goldenes Abzeichen",
+                silverBadge: "Silbernes Abzeichen",
+                bronzeBadge: "Bronzenes Abzeichen",
+                readLesson: "Lektion lesen",
+                watchVideo: "Video ansehen",
+                takeTest: "Test machen",
+                inviteFriend: "Freund einladen",
+                dailyGoal: "Tagesziel erreichen",
+                weeklyStreak: "Wöchentliche Serie"
+            },
+            fa: {
+                appName: "ILMArena - بازی دانش اسلامی",
+                loadingText: "بازی دانش اسلامی",
+                home: "خانه",
+                exchange: "تبادل",
+                cards: "کارتها",
+                friends: "دوستان",
+                earn: "کسب",
+                profile: "پروفایل",
+                totalRewards: "کل پاداش‌ها",
+                todayTaps: "ضربه‌های امروز",
+                passiveIncome: "درآمد غیرفعال",
+                cardsCount: "کارتها",
+                today: "امروز:",
+                hour: "ساعت",
+                cardsTitle: "کارتها",
+                profileTitle: "پروفایل من",
+                friendsTitle: "دوستان",
+                exchangeTitle: "تبادل",
+                earnTitle: "کسب بیشتر",
+                fullName: "نام کامل",
+                nickname: "نام مستعار",
+                email: "آدرس ایمیل",
+                phone: "شماره تلفن",
+                region: "منطقه",
+                save: "ذخیره",
+                selectRegion: "انتخاب کنید",
+                asmaCategory: "99 نام خدا",
+                prophetsCategory: "پیامبران",
+                booksCategory: "کتاب‌های مقدس",
+                quranCategory: "سوره‌های قرآن",
+                dailyChallenge: "5000 ذکر روزانه",
+                progress: "پیشرفت",
+                day1: "روز 1",
+                day2: "روز 2",
+                day3: "روز 3",
+                day4: "روز 4",
+                day5: "جمعه",
+                day6: "روز 6",
+                day7: "روز 7",
+                referralTitle: "کد دعوت شما",
+                referralDesc: "5,000 پاداش برای هر دعوت",
+                copyCode: "کپی کردن کد",
+                level: "سطح:",
+                income: "درآمد غیرفعال:",
+                nextLevel: "سطح بعدی:",
+                upgradeBtn: "ارتقاء سطح",
+                buyBtn: "خرید کارت",
+                cardsCategory: "کارتها",
+                friendsCategory: "دوستان",
+                exchangeCategory: "تبادل",
+                earnCategory: "کسب",
+                charityCertificate: "گواهی خیریه",
+                islamicEbook: "کتاب الکترونیکی اسلامی",
+                virtualPrayerRug: "سجاده نماز مجازی",
+                goldenBadge: "نشان طلایی",
+                silverBadge: "نشان نقره‌ای",
+                bronzeBadge: "نشان برنزی",
+                readLesson: "خواندن درس",
+                watchVideo: "تماشای ویدیو",
+                takeTest: "انجام آزمون",
+                inviteFriend: "دعوت دوست",
+                dailyGoal: "تکمیل هدف روزانه",
+                weeklyStreak: "دنباله هفتگی"
+            },
+            id: {
+                appName: "ILMArena - Game Pengetahuan Islam",
+                loadingText: "Game Pengetahuan Islam",
+                home: "Beranda",
+                exchange: "Tukar",
+                cards: "Kartu",
+                friends: "Teman",
+                earn: "Dapatkan",
+                profile: "Profil",
+                totalRewards: "Total Hadiah",
+                todayTaps: "Ketukan Hari Ini",
+                passiveIncome: "Pendapatan Pasif",
+                cardsCount: "Kartu",
+                today: "Hari ini:",
+                hour: "jam",
+                cardsTitle: "Kartu",
+                profileTitle: "Profil Saya",
+                friendsTitle: "Teman",
+                exchangeTitle: "Tukar",
+                earnTitle: "Dapatkan Lebih",
+                fullName: "Nama Lengkap",
+                nickname: "Nama Panggilan",
+                email: "Alamat Email",
+                phone: "Nomor Telepon",
+                region: "Wilayah",
+                save: "Simpan",
+                selectRegion: "Pilih",
+                asmaCategory: "99 Nama Allah",
+                prophetsCategory: "Nabi",
+                booksCategory: "Kitab Suci",
+                quranCategory: "Surat Quran",
+                dailyChallenge: "5000 Dzikir Harian",
+                progress: "Kemajuan",
+                day1: "Hari 1",
+                day2: "Hari 2",
+                day3: "Hari 3",
+                day4: "Hari 4",
+                day5: "JUMAT",
+                day6: "Hari 6",
+                day7: "Hari 7",
+                referralTitle: "Kode Referral Anda",
+                referralDesc: "5,000 hadiah per referral",
+                copyCode: "Salin Kode",
+                level: "Level:",
+                income: "Pendapatan pasif:",
+                nextLevel: "Level berikutnya:",
+                upgradeBtn: "Tingkatkan Level",
+                buyBtn: "Beli Kartu",
+                cardsCategory: "Kartu",
+                friendsCategory: "Teman",
+                exchangeCategory: "Tukar",
+                earnCategory: "Dapatkan",
+                charityCertificate: "Sertifikat Amal",
+                islamicEbook: "Buku Elektronik Islam",
+                virtualPrayerRug: "Sajadah Virtual",
+                goldenBadge: "Lencana Emas",
+                silverBadge: "Lencana Perak",
+                bronzeBadge: "Lencana Perunggu",
+                readLesson: "Baca Pelajaran",
+                watchVideo: "Tonton Video",
+                takeTest: "Ikuti Tes",
+                inviteFriend: "Undang Teman",
+                dailyGoal: "Selesaikan Target Harian",
+                weeklyStreak: "Runtunan Mingguan"
+            },
+            ms: {
+                appName: "ILMArena - Permainan Pengetahuan Islam",
+                loadingText: "Permainan Pengetahuan Islam",
+                home: "Laman Utama",
+                exchange: "Tukar",
+                cards: "Kad",
+                friends: "Rakan",
+                earn: "Dapatkan",
+                profile: "Profil",
+                totalRewards: "Jumlah Ganjaran",
+                todayTaps: "Ketukan Hari Ini",
+                passiveIncome: "Pendapatan Pasif",
+                cardsCount: "Kad",
+                today: "Hari ini:",
+                hour: "jam",
+                cardsTitle: "Kad",
+                profileTitle: "Profil Saya",
+                friendsTitle: "Rakan",
+                exchangeTitle: "Tukar",
+                earnTitle: "Dapatkan Lagi",
+                fullName: "Nama Penuh",
+                nickname: "Nama Samaran",
+                email: "Alamat Emel",
+                phone: "Nombor Telefon",
+                region: "Wilayah",
+                save: "Simpan",
+                selectRegion: "Pilih",
+                asmaCategory: "99 Nama Allah",
+                prophetsCategory: "Nabi",
+                booksCategory: "Kitab Suci",
+                quranCategory: "Surah Al-Quran",
+                dailyChallenge: "5000 Zikir Harian",
+                progress: "Kemajuan",
+                day1: "Hari 1",
+                day2: "Hari 2",
+                day3: "Hari 3",
+                day4: "Hari 4",
+                day5: "JUMAAT",
+                day6: "Hari 6",
+                day7: "Hari 7",
+                referralTitle: "Kod Rujukan Anda",
+                referralDesc: "5,000 ganjaran setiap rujukan",
+                copyCode: "Salin Kod",
+                level: "Tahap:",
+                income: "Pendapatan pasif:",
+                nextLevel: "Tahap seterusnya:",
+                upgradeBtn: "Tingkatkan Tahap",
+                buyBtn: "Beli Kad",
+                cardsCategory: "Kad",
+                friendsCategory: "Rakan",
+                exchangeCategory: "Tukar",
+                earnCategory: "Dapatkan",
+                charityCertificate: "Sijil Amal",
+                islamicEbook: "E-buku Islam",
+                virtualPrayerRug: "Sejadah Maya",
+                goldenBadge: "Lencana Emas",
+                silverBadge: "Lencana Perak",
+                bronzeBadge: "Lencana Gangsa",
+                readLesson: "Baca Pelajaran",
+                watchVideo: "Tonton Video",
+                takeTest: "Amil Ujian",
+                inviteFriend: "Jemput Rakan",
+                dailyGoal: "Lengkapkan Matlamat Harian",
+                weeklyStreak: "Rentetan Mingguan"
+            },
+            bn: {
+                appName: "ILMArena - ইসলামিক জ্ঞান গেম",
+                loadingText: "ইসলামিক জ্ঞান গেম",
+                home: "হোম",
+                exchange: "বিনিময়",
+                cards: "কার্ড",
+                friends: "বন্ধু",
+                earn: "আয়",
+                profile: "প্রোফাইল",
+                totalRewards: "মোট পুরস্কার",
+                todayTaps: "আজকের ট্যাপ",
+                passiveIncome: "প্যাসিভ ইনকাম",
+                cardsCount: "কার্ড",
+                today: "আজ:",
+                hour: "ঘণ্টা",
+                cardsTitle: "কার্ড",
+                profileTitle: "আমার প্রোফাইল",
+                friendsTitle: "বন্ধু",
+                exchangeTitle: "বিনিময়",
+                earnTitle: "আরও আয় করুন",
+                fullName: "পুরো নাম",
+                nickname: "ডাকনাম",
+                email: "ইমেল ঠিকানা",
+                phone: "ফোন নম্বর",
+                region: "অঞ্চল",
+                save: "সংরক্ষণ",
+                selectRegion: "নির্বাচন করুন",
+                asmaCategory: "আল্লাহর ৯৯ নাম",
+                prophetsCategory: "নবী",
+                booksCategory: "পবিত্র বই",
+                quranCategory: "কুরআনের সূরা",
+                dailyChallenge: "দৈনিক ৫০০০ জিকির",
+                progress: "প্রগতি",
+                day1: "দিন ১",
+                day2: "দিন ২",
+                day3: "দিন ৩",
+                day4: "দিন ৪",
+                day5: "জুমা",
+                day6: "দিন ৬",
+                day7: "দিন ৭",
+                referralTitle: "আপনার রেফারেল কোড",
+                referralDesc: "প্রতিটি রেফারেলের জন্য ৫,০০০ পুরস্কার",
+                copyCode: "কোড কপি করুন",
+                level: "স্তর:",
+                income: "প্যাসিভ আয়:",
+                nextLevel: "পরবর্তী স্তর:",
+                upgradeBtn: "স্তর আপগ্রেড করুন",
+                buyBtn: "কার্ড কিনুন",
+                cardsCategory: "কার্ড",
+                friendsCategory: "বন্ধু",
+                exchangeCategory: "বিনিময়",
+                earnCategory: "আয়",
+                charityCertificate: "দান শংসাপত্র",
+                islamicEbook: "ইসলামিক ই-বুক",
+                virtualPrayerRug: "ভার্চুয়াল নামাজের গালিচা",
+                goldenBadge: "সোনার ব্যাজ",
+                silverBadge: "রূপার ব্যাজ",
+                bronzeBadge: "ব্রোঞ্জ ব্যাজ",
+                readLesson: "পাঠ পড়ুন",
+                watchVideo: "ভিডিও দেখুন",
+                takeTest: "পরীক্ষা দিন",
+                inviteFriend: "বন্ধুকে আমন্ত্রণ জানান",
+                dailyGoal: "দৈনিক লক্ষ্য সম্পূর্ণ করুন",
+                weeklyStreak: "সাপ্তাহিক ধারাবাহিকতা"
+            },
+            ur: {
+                appName: "ILMArena - اسلامی علم کا کھیل",
+                loadingText: "اسلامی علم کا کھیل",
+                home: "ہوم",
+                exchange: "تبادلہ",
+                cards: "کارڈز",
+                friends: "دوست",
+                earn: "کمائیں",
+                profile: "پروفائل",
+                totalRewards: "کل انعامات",
+                todayTaps: "آج کے ٹیپس",
+                passiveIncome: "غیر فعال آمدنی",
+                cardsCount: "کارڈز",
+                today: "آج:",
+                hour: "گھنٹہ",
+                cardsTitle: "کارڈز",
+                profileTitle: "میری پروفائل",
+                friendsTitle: "دوست",
+                exchangeTitle: "تبادلہ",
+                earnTitle: "مزید کمائیں",
+                fullName: "پورا نام",
+                nickname: "عرفی نام",
+                email: "ای میل ایڈریس",
+                phone: "فون نمبر",
+                region: "علاقہ",
+                save: "محفوظ کریں",
+                selectRegion: "منتخب کریں",
+                asmaCategory: "اللہ کے 99 نام",
+                prophetsCategory: "پیغمبر",
+                booksCategory: "مقدس کتابیں",
+                quranCategory: "قرآن کی سورتیں",
+                dailyChallenge: "روزانہ 5000 ذکر",
+                progress: "پیش رفت",
+                day1: "دن 1",
+                day2: "دن 2",
+                day3: "دن 3",
+                day4: "دن 4",
+                day5: "جمعہ",
+                day6: "دن 6",
+                day7: "دن 7",
+                referralTitle: "آپ کا ریفرل کوڈ",
+                referralDesc: "ہر ریفرل پر 5,000 انعامات",
+                copyCode: "کوڈ کاپی کریں",
+                level: "لیول:",
+                income: "غیر فعال آمدنی:",
+                nextLevel: "اگلا لیول:",
+                upgradeBtn: "لیول اپ گریڈ کریں",
+                buyBtn: "کارڈ خریدیں",
+                cardsCategory: "کارڈز",
+                friendsCategory: "دوست",
+                exchangeCategory: "تبادلہ",
+                earnCategory: "کمائیں",
+                charityCertificate: "خیراتی سرٹیفیکٹ",
+                islamicEbook: "اسلامی ای بک",
+                virtualPrayerRug: "ورچوئل نماز کی چٹائی",
+                goldenBadge: "سنہری بیج",
+                silverBadge: "چاندی کا بیج",
+                bronzeBadge: "کانسی کا بیج",
+                readLesson: "سبق پڑھیں",
+                watchVideo: "ویڈیو دیکھیں",
+                takeTest: "ٹیسٹ دیں",
+                inviteFriend: "دوست کو دعوت دیں",
+                dailyGoal: "روزانہ ہدف پورا کریں",
+                weeklyStreak: "ہفتہ وار سلسلہ"
+            },
+            hi: {
+                appName: "ILMArena - इस्लामी ज्ञान खेल",
+                loadingText: "इस्लामी ज्ञान खेल",
+                home: "होम",
+                exchange: "विनिमय",
+                cards: "कार्ड",
+                friends: "दोस्त",
+                earn: "कमाएँ",
+                profile: "प्रोफ़ाइल",
+                totalRewards: "कुल पुरस्कार",
+                todayTaps: "आज के टैप",
+                passiveIncome: "निष्क्रिय आय",
+                cardsCount: "कार्ड",
+                today: "आज:",
+                hour: "घंटा",
+                cardsTitle: "कार्ड",
+                profileTitle: "मेरी प्रोफ़ाइल",
+                friendsTitle: "दोस्त",
+                exchangeTitle: "विनिमय",
+                earnTitle: "अधिक कमाएँ",
+                fullName: "पूरा नाम",
+                nickname: "उपनाम",
+                email: "ईमेल पता",
+                phone: "फ़ोन नंबर",
+                region: "क्षेत्र",
+                save: "सहेजें",
+                selectRegion: "चुनें",
+                asmaCategory: "अल्लाह के 99 नाम",
+                prophetsCategory: "पैगंबर",
+                booksCategory: "पवित्र पुस्तकें",
+                quranCategory: "कुरआन सूर",
+                dailyChallenge: "दैनिक 5000 ज़िक्र",
+                progress: "प्रगति",
+                day1: "दिन 1",
+                day2: "दिन 2",
+                day3: "दिन 3",
+                day4: "दिन 4",
+                day5: "जुमा",
+                day6: "दिन 6",
+                day7: "दिन 7",
+                referralTitle: "आपका रेफरल कोड",
+                referralDesc: "प्रत्येक रेफरल पर 5,000 पुरस्कार",
+                copyCode: "कोड कॉपी करें",
+                level: "स्तर:",
+                income: "निष्क्रिय आय:",
+                nextLevel: "अगला स्तर:",
+                upgradeBtn: "स्तर अपग्रेड करें",
+                buyBtn: "कार्ड खरीदें",
+                cardsCategory: "कार्ड",
+                friendsCategory: "दोस्त",
+                exchangeCategory: "विनिमय",
+                earnCategory: "कमाएँ",
+                charityCertificate: "दान प्रमाणपत्र",
+                islamicEbook: "इस्लामी ई-पुस्तक",
+                virtualPrayerRug: "आभासी प्रार्थना गलीचा",
+                goldenBadge: "सुनहरा बैज",
+                silverBadge: "चांदी का बैज",
+                bronzeBadge: "कांस्य बैज",
+                readLesson: "पाठ पढ़ें",
+                watchVideo: "वीडियो देखें",
+                takeTest: "परीक्षा दें",
+                inviteFriend: "मित्र को आमंत्रित करें",
+                dailyGoal: "दैनिक लक्ष्य पूरा करें",
+                weeklyStreak: "साप्ताहिक श्रृंखला"
+            },
+            zh: {
+                appName: "ILMArena - 伊斯兰知识游戏",
+                loadingText: "伊斯兰知识游戏",
+                home: "首页",
+                exchange: "兑换",
+                cards: "卡片",
+                friends: "朋友",
+                earn: "赚取",
+                profile: "个人资料",
+                totalRewards: "总奖励",
+                todayTaps: "今日点击",
+                passiveIncome: "被动收入",
+                cardsCount: "卡片",
+                today: "今天:",
+                hour: "小时",
+                cardsTitle: "卡片",
+                profileTitle: "我的资料",
+                friendsTitle: "朋友",
+                exchangeTitle: "兑换",
+                earnTitle: "赚取更多",
+                fullName: "全名",
+                nickname: "昵称",
+                email: "电子邮件地址",
+                phone: "电话号码",
+                region: "地区",
+                save: "保存",
+                selectRegion: "选择",
+                asmaCategory: "安拉的99个尊名",
+                prophetsCategory: "先知",
+                booksCategory: "圣书",
+                quranCategory: "古兰经章节",
+                dailyChallenge: "每日5000赞词",
+                progress: "进度",
+                day1: "第1天",
+                day2: "第2天",
+                day3: "第3天",
+                day4: "第4天",
+                day5: "周五",
+                day6: "第6天",
+                day7: "第7天",
+                referralTitle: "您的推荐代码",
+                referralDesc: "每个推荐5000奖励",
+                copyCode: "复制代码",
+                level: "等级:",
+                income: "被动收入:",
+                nextLevel: "下一等级:",
+                upgradeBtn: "升级等级",
+                buyBtn: "购买卡片",
+                cardsCategory: "卡片",
+                friendsCategory: "朋友",
+                exchangeCategory: "兑换",
+                earnCategory: "赚取",
+                charityCertificate: "慈善证书",
+                islamicEbook: "伊斯兰电子书",
+                virtualPrayerRug: "虚拟礼拜毯",
+                goldenBadge: "金色徽章",
+                silverBadge: "银色徽章",
+                bronzeBadge: "青铜徽章",
+                readLesson: "阅读课程",
+                watchVideo: "观看视频",
+                takeTest: "参加测试",
+                inviteFriend: "邀请朋友",
+                dailyGoal: "完成每日目标",
+                weeklyStreak: "每周连胜"
+            },
+            ja: {
+                appName: "ILMArena - イスラム知識ゲーム",
+                loadingText: "イスラム知識ゲーム",
+                home: "ホーム",
+                exchange: "交換",
+                cards: "カード",
+                friends: "友達",
+                earn: "獲得",
+                profile: "プロフィール",
+                totalRewards: "総報酬",
+                todayTaps: "今日のタップ",
+                passiveIncome: "受動的収入",
+                cardsCount: "カード",
+                today: "今日:",
+                hour: "時間",
+                cardsTitle: "カード",
+                profileTitle: "マイプロフィール",
+                friendsTitle: "友達",
+                exchangeTitle: "交換",
+                earnTitle: "さらに獲得",
+                fullName: "フルネーム",
+                nickname: "ニックネーム",
+                email: "メールアドレス",
+                phone: "電話番号",
+                region: "地域",
+                save: "保存",
+                selectRegion: "選択",
+                asmaCategory: "アッラーの99の御名",
+                prophetsCategory: "預言者",
+                booksCategory: "聖典",
+                quranCategory: "クルアーンの章",
+                dailyChallenge: "毎日5000回のズィクル",
+                progress: "進捗",
+                day1: "1日目",
+                day2: "2日目",
+                day3: "3日目",
+                day4: "4日目",
+                day5: "金曜日",
+                day6: "6日目",
+                day7: "7日目",
+                referralTitle: "あなたの紹介コード",
+                referralDesc: "紹介ごとに5,000報酬",
+                copyCode: "コードをコピー",
+                level: "レベル:",
+                income: "受動的収入:",
+                nextLevel: "次のレベル:",
+                upgradeBtn: "レベルを上げる",
+                buyBtn: "カードを購入",
+                cardsCategory: "カード",
+                friendsCategory: "友達",
+                exchangeCategory: "交換",
+                earnCategory: "獲得",
+                charityCertificate: "慈善証明書",
+                islamicEbook: "イスラム電子書籍",
+                virtualPrayerRug: "バーチャル礼拝マット",
+                goldenBadge: "ゴールドバッジ",
+                silverBadge: "シルバーバッジ",
+                bronzeBadge: "ブロンズバッジ",
+                readLesson: "レッスンを読む",
+                watchVideo: "ビデオを見る",
+                takeTest: "テストを受ける",
+                inviteFriend: "友達を招待",
+                dailyGoal: "デイリー目標を達成",
+                weeklyStreak: "ウィークリー連続記録"
+            },
+            ko: {
+                appName: "ILMArena - 이슬람 지식 게임",
+                loadingText: "이슬람 지식 게임",
+                home: "홈",
+                exchange: "교환",
+                cards: "카드",
+                friends: "친구",
+                earn: "얻기",
+                profile: "프로필",
+                totalRewards: "총 보상",
+                todayTaps: "오늘의 탭",
+                passiveIncome: "수동 수입",
+                cardsCount: "카드",
+                today: "오늘:",
+                hour: "시간",
+                cardsTitle: "카드",
+                profileTitle: "내 프로필",
+                friendsTitle: "친구",
+                exchangeTitle: "교환",
+                earnTitle: "더 얻기",
+                fullName: "전체 이름",
+                nickname: "닉네임",
+                email: "이메일 주소",
+                phone: "전화번호",
+                region: "지역",
+                save: "저장",
+                selectRegion: "선택",
+                asmaCategory: "알라의 99개의 이름",
+                prophetsCategory: "예언자",
+                booksCategory: "성서",
+                quranCategory: "쿠란 장",
+                dailyChallenge: "일일 5000 지크르",
+                progress: "진행",
+                day1: "1일",
+                day2: "2일",
+                day3: "3일",
+                day4: "4일",
+                day5: "금요일",
+                day6: "6일",
+                day7: "7일",
+                referralTitle: "추천 코드",
+                referralDesc: "추천마다 5,000 보상",
+                copyCode: "코드 복사",
+                level: "레벨:",
+                income: "수동 수입:",
+                nextLevel: "다음 레벨:",
+                upgradeBtn: "레벨 업그레이드",
+                buyBtn: "카드 구매",
+                cardsCategory: "카드",
+                friendsCategory: "친구",
+                exchangeCategory: "교환",
+                earnCategory: "얻기",
+                charityCertificate: "자선 증서",
+                islamicEbook: "이슬람 전자책",
+                virtualPrayerRug: "가상 기도용 매트",
+                goldenBadge: "골드 배지",
+                silverBadge: "실버 배지",
+                bronzeBadge: "브론즈 배지",
+                readLesson: "수업 읽기",
+                watchVideo: "비디오 시청",
+                takeTest: "시험 응시",
+                inviteFriend: "친구 초대",
+                dailyGoal: "일일 목표 완료",
+                weeklyStreak: "주간 연속 기록"
+            }
+        };
+
+        // 15 ta til ro'yxati
+        const languages = [
+            { code: 'uz', name: 'Oʻzbekcha', flag: '🇺🇿' },
+            { code: 'en', name: 'English', flag: '🇺🇸' },
+            { code: 'ar', name: 'العربية', flag: '🇸🇦' },
+            { code: 'ru', name: 'Русский', flag: '🇷🇺' },
+            { code: 'tr', name: 'Türkçe', flag: '🇹🇷' },
+            { code: 'fr', name: 'Français', flag: '🇫🇷' },
+            { code: 'es', name: 'Español', flag: '🇪🇸' },
+            { code: 'de', name: 'Deutsch', flag: '🇩🇪' },
+            { code: 'fa', name: 'فارسی', flag: '🇮🇷' },
+            { code: 'id', name: 'Bahasa Indonesia', flag: '🇮🇩' },
+            { code: 'ms', name: 'Bahasa Melayu', flag: '🇲🇾' },
+            { code: 'bn', name: 'বাংলা', flag: '🇧🇩' },
+            { code: 'ur', name: 'اردو', flag: '🇵🇰' },
+            { code: 'hi', name: 'हिन्दी', flag: '🇮🇳' },
+            { code: 'zh', name: '中文', flag: '🇨🇳' },
+            { code: 'ja', name: '日本語', flag: '🇯🇵' },
+            { code: 'ko', name: '한국어', flag: '🇰🇷' }
+        ];
+
+        // Kartalar ma'lumotlari (har bir til uchun)
+        const cardsData = {
+            asma: [],
+            prophets: [],
+            books: [],
+            quran: []
+        };
+
+        // Exchange mahsulotlari
+        const exchangeItemsData = [];
+        // Tasks ma'lumotlari
+        const tasksData = [];
+
+        // Initialize Game
+        document.addEventListener('DOMContentLoaded', function() {
+            // Til menyusini yaratish
+            createLanguageMenu();
+            
+            // Kartalarni yaratish
+            createCardsData();
+            
+            // Exchange va taskslarni yaratish
+            createExchangeItemsData();
+            createTasksData();
+            
+            setTimeout(function() {
+                document.getElementById('appContainer').style.display = 'block';
+                
+                // Load saved data
+                const savedData = localStorage.getItem('ilmaArenaData');
+                if (savedData) {
+                    const parsed = JSON.parse(savedData);
+                    Object.assign(gameData, parsed);
+                }
+                
+                // Update UI
+                updateUI();
+                updateProfileForm();
+                updateAsma();
+                updateStreak();
+                
+                // Exchange va taskslarni ko'rsatish
+                renderExchangeItems();
+                renderTasks();
+                
+                // Tilni o'rnatish
+                updateAllTexts();
+                
+                // Start passive income
+                setInterval(addPassiveIncome, 60000);
+                
+            }, 1500);
+        });
+
+        // Til menyusini yaratish
+        function createLanguageMenu() {
+            const menu = document.getElementById('languageMenu');
+            languages.forEach(lang => {
+                const option = document.createElement('div');
+                option.className = 'lang-option';
+                option.innerHTML = `
+                    <span style="font-size: 1.2rem;">${lang.flag}</span> ${lang.name}
+                `;
+                option.onclick = () => changeLanguage(lang.code);
+                menu.appendChild(option);
+            });
+        }
+
+        // Kartalar ma'lumotlarini yaratish (TO'LIQ 142 TA KARTA)
+        function createCardsData() {
+            // 1. ASMA UL-HUSNA - 99 ta ism
+            const asmaNames = [
+                { arabic: "الله", name: "Alloh", meaning: "Yagona, barcha narsalarning egasi" },
+                { arabic: "الرحمن", name: "Ar-Rahman", meaning: "Cheksiz rahmli, rahmat qiluvchi" },
+                { arabic: "الرحيم", name: "Ar-Rahim", meaning: "Doimiy rahmat qiluvchi" },
+                { arabic: "الملك", name: "Al-Malik", meaning: "Butun olamning egasi" },
+                { arabic: "القدوس", name: "Al-Quddus", meaning: "Pok va nuqsonsiz" },
+                { arabic: "السلام", name: "As-Salam", meaning: "Tinchlik va xavfsizlik beruvchi" },
+                { arabic: "المؤمن", name: "Al-Mu'min", meaning: "Imon va ishonch beruvchi" },
+                { arabic: "المهيمن", name: "Al-Muhaymin", meaning: "Hamma narsani nazorat qiluvchi" },
+                { arabic: "العزيز", name: "Al-Aziz", meaning: "G'alaba qozonuvchi" },
+                { arabic: "الجبار", name: "Al-Jabbar", meaning: "Kuchli va qudratli" },
+                { arabic: "المتكبر", name: "Al-Mutakabbir", meaning: "Buyuklik va ulug'vorlik" },
+                { arabic: "الخالق", name: "Al-Khaliq", meaning: "Yaratuvchi" },
+                { arabic: "البارئ", name: "Al-Bari", meaning: "Barcha narsalarni yaratuvchi" },
+                { arabic: "المصور", name: "Al-Musawwir", meaning: "Tasvir qiluvchi, shakllantiruvchi" },
+                { arabic: "الغفار", name: "Al-Ghaffar", meaning: "Katta gunohlarni kechiruvchi" },
+                { arabic: "القهار", name: "Al-Qahhar", meaning: "G'olib va ustun" },
+                { arabic: "الوهاب", name: "Al-Wahhab", meaning: "Sovg'a-salom beruvchi" },
+                { arabic: "الرزاق", name: "Ar-Razzaq", meaning: "Rizq beruvchi" },
+                { arabic: "الفتاح", name: "Al-Fattah", meaning: "G'alaba va yutuq beruvchi" },
+                { arabic: "العليم", name: "Al-Alim", meaning: "Bilimdon, hamma narsani biluvchi" },
+                { arabic: "القابض", name: "Al-Qabid", meaning: "Tarqoq narsalarni yig'uvchi" },
+                { arabic: "الباسط", name: "Al-Basit", meaning: "Rizqni kengaytiruvchi" },
+                { arabic: "الخافض", name: "Al-Khafid", meaning: "Pastga tushiradigan" },
+                { arabic: "الرافع", name: "Ar-Rafi", meaning: "Ko'taradigan" },
+                { arabic: "المعز", name: "Al-Mu'izz", meaning: "Shon-sharaf beruvchi" }
+            ];
+            
+            // Qo'shimcha 74 ta asma ismini qo'shamiz (99 ta bo'lishi uchun)
+            for (let i = 26; i <= 99; i++) {
+                asmaNames.push({
+                    arabic: `اسم ${i}`,
+                    name: `Ism ${i}`,
+                    meaning: `Allohning ${i}-chi go'zal ismi`
+                });
+            }
+            
+            // 2. Payg'ambarlar - 25 ta
+            const prophets = [
+                { name: "Adam (A.S.)", arabic: "آدم", meaning: "Insoniyatning birinchi payg'ambari" },
+                { name: "Idris (A.S.)", arabic: "إدريس", meaning: "Birinchi yozuvchi va kiyim tikuvchi" },
+                { name: "Nuh (A.S.)", arabic: "نوح", meaning: "Qutqaruvchi va qayiqlar quruvchi" },
+                { name: "Hud (A.S.)", arabic: "هود", meaning: "Od qavmining payg'ambari" },
+                { name: "Solih (A.S.)", arabic: "صالح", meaning: "Samuda qavmining payg'ambari" },
+                { name: "Ibrohim (A.S.)", arabic: "إبراهيم", meaning: "Imon va to'g'ri yo'l namoyandasi" },
+                { name: "Lut (A.S.)", arabic: "لوط", meaning: "Sodom va Gomorra payg'ambari" },
+                { name: "Ismoil (A.S.)", arabic: "إسماعيل", meaning: "Qurbon qilingan payg'ambar" },
+                { name: "Ishoq (A.S.)", arabic: "إسحاق", meaning: "Ibrohimning ikkinchi o'g'li" },
+                { name: "Yoqub (A.S.)", arabic: "يعقوب", meaning: "Isroil qabilasining otasi" },
+                { name: "Yusuf (A.S.)", arabic: "يوسف", meaning: "Ruyalar talqin qiluvchi" },
+                { name: "Ayyub (A.S.)", arabic: "أيوب", meaning: "Sabrli va sadoqatli" },
+                { name: "Shuayb (A.S.)", arabic: "شعيب", meaning: "Madyan qavmining payg'ambari" },
+                { name: "Muso (A.S.)", arabic: "موسى", meaning: "Tavrotni olgan payg'ambar" },
+                { name: "Horun (A.S.)", arabic: "هارون", meaning: "Musoning ukasi" },
+                { name: "Dovud (A.S.)", arabic: "داوود", meaning: "Zaburni olgan payg'ambar" },
+                { name: "Sulaymon (A.S.)", arabic: "سليمان", meaning: "Hukmdor va podshoh" },
+                { name: "Ilyos (A.S.)", arabic: "إلياس", meaning: "Isroilning payg'ambari" },
+                { name: "Alyasa (A.S.)", arabic: "اليسع", meaning: "Ilyosning vorisi" },
+                { name: "Yunus (A.S.)", arabic: "يونس", meaning: "Baliq qornidagi payg'ambar" },
+                { name: "Zakariyo (A.S.)", arabic: "زكريا", meaning: "Yahyo otasi" },
+                { name: "Yahyo (A.S.)", arabic: "يحيى", meaning: "Zakariyoning o'g'li" },
+                { name: "Iso (A.S.)", arabic: "عيسى", meaning: "Injilni olgan payg'ambar" },
+                { name: "Muhammad (S.A.V.)", arabic: "محمد", meaning: "Oxirgi payg'ambar, Qur'on elchisi" }
+            ];
+            
+            // 3. Muqaddas kitoblar - 4 ta
+            const books = [
+                { name: "Qur'on", arabic: "القرآن", meaning: "Oxirgi va mukammal kitob" },
+                { name: "Tavrot", arabic: "التوراة", meaning: "Muso payg'ambarga yuborilgan" },
+                { name: "Zabur", arabic: "الزبور", meaning: "Dovud payg'ambarga yuborilgan" },
+                { name: "Injil", arabic: "الإنجيل", meaning: "Iso payg'ambarga yuborilgan" }
+            ];
+            
+            // 4. Qur'on suyalari - 114 ta
+            const quran = [
+                { name: "Al-Fotiha", arabic: "الفاتحة", meaning: "Ochuvchi, boshlovchi sura" },
+                { name: "Al-Baqara", arabic: "البقرة", meaning: "Sigir surasi" },
+                { name: "Ali Imron", arabic: "آل عمران", meaning: "Imron oilasi surasi" },
+                { name: "An-Niso", arabic: "النساء", meaning: "Ayollar surasi" },
+                { name: "Al-Moida", arabic: "المائدة", meaning: "Dasturxon surasi" },
+                { name: "Al-An'om", arabic: "الأنعام", meaning: "Chorva mollari surasi" },
+                { name: "Al-A'rof", arabic: "الأعراف", meaning: "Baland joylar surasi" },
+                { name: "Al-Anfol", arabic: "الأنفال", meaning: "Urush o'ljalari surasi" },
+                { name: "At-Tawba", arabic: "التوبة", meaning: "Tavba surasi" },
+                { name: "Yunus", arabic: "يونس", meaning: "Yunus payg'ambar surasi" }
+            ];
+            
+            // Qolgan 104 ta sura (114 ta bo'lishi uchun)
+            for (let i = 11; i <= 114; i++) {
+                quran.push({
+                    arabic: `سورة ${i}`,
+                    name: `Sura ${i}`,
+                    meaning: `Qur'oning ${i}-chi surasi`
+                });
+            }
+            
+            // Asma kartalarini yaratish
+            asmaNames.forEach((asma, index) => {
+                cardsData.asma.push({
+                    id: index + 1,
+                    arabic: asma.arabic,
+                    name: asma.name,
+                    meaning: asma.meaning,
+                    level: index < 5 ? 1 : 0,
+                    price: 1000 + (index * 200),
+                    income: 10 + (index * 2),
+                    owned: index < 5,
+                    icon: "fas fa-star-and-crescent"
+                });
+            });
+            
+            // Payg'ambar kartalarini yaratish
+            prophets.forEach((prophet, index) => {
+                cardsData.prophets.push({
+                    id: index + 1,
+                    arabic: prophet.arabic,
+                    name: prophet.name,
+                    meaning: prophet.meaning,
+                    level: index < 2 ? 1 : 0,
+                    price: 5000 + (index * 1000),
+                    income: 50 + (index * 10),
+                    owned: index < 2,
+                    icon: "fas fa-user"
+                });
+            });
+            
+            // Kitob kartalarini yaratish
+            books.forEach((book, index) => {
+                cardsData.books.push({
+                    id: index + 1,
+                    arabic: book.arabic,
+                    name: book.name,
+                    meaning: book.meaning,
+                    level: index === 0 ? 1 : 0,
+                    price: 20000 + (index * 5000),
+                    income: 200 + (index * 50),
+                    owned: index === 0,
+                    icon: "fas fa-book-quran"
+                });
+            });
+            
+            // Qur'on suya kartalarini yaratish
+            quran.forEach((sura, index) => {
+                cardsData.quran.push({
+                    id: index + 1,
+                    arabic: sura.arabic,
+                    name: sura.name,
+                    meaning: sura.meaning,
+                    level: 0,
+                    price: 30000 + (index * 3000),
+                    income: 300 + (index * 30),
+                    owned: false,
+                    icon: "fas fa-quran"
+                });
+            });
+        }
+
+        // Exchange mahsulotlarini yaratish
+        function createExchangeItemsData() {
+            const items = [
+                { id: 1, key: "charityCertificate", icon: "fas fa-hands-helping", price: 10000 },
+                { id: 2, key: "islamicEbook", icon: "fas fa-book-open", price: 5000 },
+                { id: 3, key: "virtualPrayerRug", icon: "fas fa-pray", price: 25000 },
+                { id: 4, key: "goldenBadge", icon: "fas fa-award", price: 50000 },
+                { id: 5, key: "silverBadge", icon: "fas fa-medal", price: 30000 },
+                { id: 6, key: "bronzeBadge", icon: "fas fa-trophy", price: 15000 }
+            ];
+            
+            exchangeItemsData.push(...items);
+        }
+
+        // Tasks ma'lumotlarini yaratish
+        function createTasksData() {
+            const tasks = [
+                { id: 1, key: "readLesson", icon: "fas fa-book", reward: 2000 },
+                { id: 2, key: "watchVideo", icon: "fas fa-video", reward: 1500 },
+                { id: 3, key: "takeTest", icon: "fas fa-question-circle", reward: 5000 },
+                { id: 4, key: "inviteFriend", icon: "fas fa-share-alt", reward: 3000 },
+                { id: 5, key: "dailyGoal", icon: "fas fa-bullseye", reward: 10000 },
+                { id: 6, key: "weeklyStreak", icon: "fas fa-fire", reward: 20000 }
+            ];
+            
+            tasksData.push(...tasks);
+        }
+
+        // Exchange mahsulotlarini ko'rsatish
+        function renderExchangeItems() {
+            const container = document.getElementById('exchangeItems');
+            container.innerHTML = '';
+            
+            exchangeItemsData.forEach(item => {
+                const t = translations[gameData.currentLanguage];
+                const div = document.createElement('div');
+                div.className = 'category-card';
+                div.onclick = () => exchangeItem(item.price, t[item.key]);
+                div.innerHTML = `
+                    <div class="category-icon"><i class="${item.icon}"></i></div>
+                    <div class="category-name">${t[item.key]}</div>
+                    <div class="category-count">${item.price.toLocaleString()} savob</div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // Taskslarni ko'rsatish
+        function renderTasks() {
+            const container = document.getElementById('tasksList');
+            container.innerHTML = '';
+            
+            tasksData.forEach(task => {
+                const t = translations[gameData.currentLanguage];
+                const div = document.createElement('div');
+                div.className = 'card-item';
+                div.onclick = () => completeTask(task.reward, t[task.key]);
+                div.innerHTML = `
+                    <div class="card-icon"><i class="${task.icon}"></i></div>
+                    <div class="card-name">${t[task.key]}</div>
+                    <div class="card-details">
+                        <div class="card-income">+${task.reward.toLocaleString()} savob</div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // Update UI - SOATni tilga moslab ko'rsatish
+        function updateUI() {
+            document.getElementById('totalRewards').textContent = 
+                gameData.totalRewards.toLocaleString();
+            document.getElementById('todayTaps').textContent = 
+                gameData.todayTaps.toLocaleString();
+            
+            const t = translations[gameData.currentLanguage];
+            document.getElementById('passiveIncome').textContent = 
+                gameData.passiveIncome + '/' + t.hour; // SOAT tarjimasi bilan
+            
+            document.getElementById('cardsCount').textContent = 
+                countOwnedCards();
+            
+            const progressPercent = (gameData.todayTaps / gameData.dailyGoal) * 100;
+            document.getElementById('progressFill').style.width = 
+                `${Math.min(progressPercent, 100)}%`;
+            document.getElementById('progressPercent').textContent = 
+                `${Math.round(progressPercent)}%`;
+            
+            // Yangi: Kichik kartalar soni
+            document.getElementById('cardsCountSmall').textContent = 
+                `${countOwnedCards()}/142 ta`;
+            
+            // Kategoriyalar sonini yangilash
+            document.getElementById('asmaCategoryCount').textContent = 
+                `${cardsData.asma.filter(c => c.owned).length}/99 karta`;
+            document.getElementById('prophetsCategoryCount').textContent = 
+                `${cardsData.prophets.filter(c => c.owned).length}/25 karta`;
+            document.getElementById('booksCategoryCount').textContent = 
+                `${cardsData.books.filter(c => c.owned).length}/4 karta`;
+            document.getElementById('quranCategoryCount').textContent = 
+                `${cardsData.quran.filter(c => c.owned).length}/114 karta`;
+        }
+
+        // Egallangan kartalarni sanash
+        function countOwnedCards() {
+            let count = 0;
+            Object.values(cardsData).forEach(category => {
+                category.forEach(card => {
+                    if (card.owned) count++;
+                });
+            });
+            return count;
+        }
+
+        // Update Asma
+        function updateAsma() {
+            const asmaList = cardsData.asma.slice(0, 5);
+            const asma = asmaList[gameData.currentAsmaIndex % asmaList.length];
+            document.getElementById('asmaArabic').textContent = asma.arabic;
+            document.getElementById('asmaName').textContent = asma.name;
+            document.getElementById('asmaMeaning').textContent = asma.meaning;
+        }
+
+        // Update Streak
+        function updateStreak() {
+            for (let i = 1; i <= 7; i++) {
+                const dayEl = document.getElementById(`day${i}`);
+                if (i === gameData.currentStreak) {
+                    dayEl.classList.add('active');
+                } else {
+                    dayEl.classList.remove('active');
+                }
+            }
+        }
+
+        // Tap Asma
+        function tapAsma() {
+            const asmaCircle = document.querySelector('.asma-circle');
+            asmaCircle.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                asmaCircle.style.transform = 'scale(1)';
+            }, 100);
+            
+            gameData.totalRewards++;
+            gameData.todayTaps++;
+            
+            if (gameData.todayTaps % 100 === 0) {
+                gameData.currentAsmaIndex = (gameData.currentAsmaIndex + 1) % 5;
+                updateAsma();
+            }
+            
+            checkDailyChallenge();
+            updateUI();
+            saveGame();
+            
+            showNotification("+1 Savob!", "success");
+        }
+
+        // Check Daily Challenge
+        function checkDailyChallenge() {
+            if (gameData.todayTaps >= gameData.dailyGoal) {
+                const rewards = [10000, 20000, 30000, 40000, 100000, 50000, 60000];
+                const dayIndex = (gameData.currentStreak - 1) % 7;
+                
+                gameData.totalRewards += rewards[dayIndex];
+                gameData.todayTaps = 0;
+                gameData.currentStreak++;
+                
+                updateUI();
+                updateStreak();
+                saveGame();
+                
+                showNotification(`Kunlik vazifa bajarildi! +${rewards[dayIndex].toLocaleString()} savob`, "success");
+            }
+        }
+
+        // Add Passive Income
+        function addPassiveIncome() {
+            gameData.totalRewards += Math.floor(gameData.passiveIncome / 60);
+            updateUI();
+            saveGame();
+        }
+
+        // Show Category
+        function showCategory(category) {
+            const categoryTitle = document.getElementById('categoryTitle');
+            const cardsList = document.getElementById('cardsList');
+            const cardsDisplay = document.getElementById('cardsDisplay');
+            
+            // Set category title
+            const t = translations[gameData.currentLanguage];
+            const titles = {
+                asma: t.asmaCategory,
+                prophets: t.prophetsCategory,
+                books: t.booksCategory,
+                quran: t.quranCategory
+            };
+            categoryTitle.textContent = titles[category];
+            
+            // Clear cards list
+            cardsList.innerHTML = '';
+            
+            // Get cards for category
+            const cards = cardsData[category];
+            
+            // Add cards
+            cards.forEach(card => {
+                const cardDiv = document.createElement('div');
+                cardDiv.className = `card-item ${card.owned ? 'owned' : 'locked'}`;
+                cardDiv.onclick = () => openCardModal(card, category);
+                
+                let iconHTML = '';
+                if (category === 'asma') {
+                    iconHTML = `<div class="card-symbol">${card.arabic}</div>`;
+                } else {
+                    iconHTML = `<div class="card-icon"><i class="${card.icon}"></i></div>`;
+                }
+                
+                cardDiv.innerHTML = `
+                    <div class="card-header">
+                        ${card.owned && card.level > 0 ? `<div class="card-level">${card.level}</div>` : ''}
+                        ${iconHTML}
+                        <div class="card-name">${card.name}</div>
+                    </div>
+                    <div class="card-details">
+                        <div class="card-income">+${card.income * (card.owned ? card.level : 1)}/${t.hour}</div>
+                        ${!card.owned ? `<div class="card-price">${card.price.toLocaleString()} savob</div>` : ''}
+                    </div>
+                `;
+                
+                cardsList.appendChild(cardDiv);
+            });
+            
+            // Show cards display
+            cardsDisplay.style.display = 'block';
+            cardsDisplay.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Open Card Modal
+        function openCardModal(card, category) {
+            gameData.selectedCard = { ...card, category };
+            
+            let iconHTML = '';
+            if (category === 'asma') {
+                iconHTML = `<div style="font-family: 'Amiri', serif; font-size: 4rem; color: var(--secondary);">${card.arabic}</div>`;
+            } else {
+                iconHTML = `<i class="${card.icon}" style="font-size: 3.5rem; color: var(--secondary);"></i>`;
+            }
+            
+            document.getElementById('modalIcon').innerHTML = iconHTML;
+            document.getElementById('modalName').textContent = card.name;
+            document.getElementById('modalMeaning').textContent = card.meaning;
+            document.getElementById('modalLevel').textContent = `Level ${card.level}`;
+            
+            const t = translations[gameData.currentLanguage];
+            document.getElementById('modalIncome').textContent = `+${card.income * card.level}/${t.hour}`;
+            
+            const nextPrice = Math.floor(card.price * 1.3 * card.level);
+            document.getElementById('modalNextPrice').textContent = `${nextPrice.toLocaleString()} savob`;
+            
+            const actionBtn = document.getElementById('modalActionBtn');
+            if (card.owned) {
+                actionBtn.innerHTML = `<i class="fas fa-arrow-up"></i> ${t.upgradeBtn} (${nextPrice.toLocaleString()} savob)`;
+            } else {
+                actionBtn.innerHTML = `<i class="fas fa-shopping-cart"></i> ${t.buyBtn} (${card.price.toLocaleString()} savob)`;
+            }
+            
+            document.getElementById('cardModal').classList.add('active');
+        }
+
+        // Close Card Modal
+        function closeCardModal() {
+            document.getElementById('cardModal').classList.remove('active');
+        }
+
+        // Upgrade/Buy Card
+        function upgradeCard() {
+            const card = gameData.selectedCard;
+            const categoryCards = cardsData[card.category];
+            const cardIndex = categoryCards.findIndex(c => c.id === card.id);
+            
+            if (card.owned) {
+                // Upgrade
+                const upgradeCost = Math.floor(card.price * 1.3 * card.level);
+                
+                if (gameData.totalRewards >= upgradeCost) {
+                    gameData.totalRewards -= upgradeCost;
+                    categoryCards[cardIndex].level++;
+                    
+                    // Update passive income
+                    updatePassiveIncome();
+                    
+                    updateUI();
+                    showCategory(card.category);
+                    openCardModal(categoryCards[cardIndex], card.category);
+                    saveGame();
+                    
+                    showNotification("Karta darajasi oshirildi!", "success");
+                } else {
+                    showNotification(`Yetarli savobingiz yo'q! Kerak: ${upgradeCost.toLocaleString()} savob`, "error");
+                }
+            } else {
+                // Buy
+                if (gameData.totalRewards >= card.price) {
+                    gameData.totalRewards -= card.price;
+                    categoryCards[cardIndex].owned = true;
+                    categoryCards[cardIndex].level = 1;
+                    
+                    // Update passive income
+                    updatePassiveIncome();
+                    
+                    updateUI();
+                    showCategory(card.category);
+                    openCardModal(categoryCards[cardIndex], card.category);
+                    saveGame();
+                    
+                    showNotification("Yangi karta sotib olindi!", "success");
+                } else {
+                    showNotification(`Yetarli savobingiz yo'q! Kerak: ${card.price.toLocaleString()} savob`, "error");
+                }
+            }
+        }
+
+        // Passiv daromadni yangilash
+        function updatePassiveIncome() {
+            let totalIncome = 0;
+            Object.values(cardsData).forEach(category => {
+                category.forEach(card => {
+                    if (card.owned && card.level > 0) {
+                        totalIncome += card.income * card.level;
+                    }
+                });
+            });
+            gameData.passiveIncome = totalIncome;
+        }
+
+        // Exchange Item
+        function exchangeItem(cost, item) {
+            if (gameData.totalRewards >= cost) {
+                gameData.totalRewards -= cost;
+                updateUI();
+                saveGame();
+                
+                const t = translations[gameData.currentLanguage];
+                showNotification(`${item} ${t.exchangeCategory.toLowerCase()}ga almashildi!`, "success");
+            } else {
+                showNotification(`Yetarli savobingiz yo'q! Kerak: ${cost.toLocaleString()} savob`, "error");
+            }
+        }
+
+        // Complete Task
+        function completeTask(rewards, task) {
+            gameData.totalRewards += rewards;
+            updateUI();
+            saveGame();
+            showNotification(`${task} bajarildi! +${rewards.toLocaleString()} savob`, "success");
+        }
+
+        // Copy Referral Code
+        function copyReferralCode() {
+            navigator.clipboard.writeText('ILM-7X9A-2024').then(() => {
+                showNotification("Taklif kodi nusxalandi!", "success");
+            });
+        }
+
+        // Update Profile Form
+        function updateProfileForm() {
+            document.getElementById('fullName').value = gameData.profile.fullName || "";
+            document.getElementById('nickname').value = gameData.profile.nickname || "";
+            document.getElementById('email').value = gameData.profile.email || "";
+            document.getElementById('phone').value = gameData.profile.phone || "";
+            document.getElementById('region').value = gameData.profile.region || "";
+        }
+
+        // Save Profile
+        function saveProfile() {
+            gameData.profile = {
+                fullName: document.getElementById('fullName').value,
+                nickname: document.getElementById('nickname').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                region: document.getElementById('region').value
+            };
+            
+            saveGame();
+            showNotification("Profil saqlandi!", "success");
+        }
+
+        // Save Game
+        function saveGame() {
+            localStorage.setItem('ilmaArenaData', JSON.stringify(gameData));
+        }
+
+        // Show Notification
+        function showNotification(message, type) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            
+            if (type === "success") {
+                notification.style.background = 'linear-gradient(135deg, var(--secondary), var(--accent))';
+                notification.style.color = 'var(--dark)';
+            } else if (type === "error") {
+                notification.style.background = 'linear-gradient(135deg, #ff6b6b, #ff8e8e)';
+                notification.style.color = 'white';
+            }
+            
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Open Page
+        function openPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Hide cards display
+            document.getElementById('cardsDisplay').style.display = 'none';
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update navigation
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            const navMap = {
+                'homePage': 0,
+                'exchangePage': 1,
+                'cardsPage': 2,
+                'friendsPage': 3,
+                'earnPage': 4,
+                'profilePage': 5
+            };
+            
+            if (navMap[pageId] !== undefined) {
+                document.querySelectorAll('.nav-item')[navMap[pageId]].classList.add('active');
+            }
+        }
+
+        // Go Home
+        function goHome() {
+            openPage('homePage');
+        }
+
+        // Toggle Language Menu
+        function toggleLanguageMenu() {
+            const menu = document.getElementById('languageMenu');
+            menu.classList.toggle('active');
+        }
+
+        // Change Language - BARCHA MUAMMOLARNI TUXATADIGAN FUNKSIYA
+        function changeLanguage(lang) {
+            gameData.currentLanguage = lang;
+            document.getElementById('currentLang').textContent = lang.toUpperCase();
+            document.getElementById('languageMenu').classList.remove('active');
+            
+            // Update all texts
+            updateAllTexts();
+            saveGame();
+            
+            const langName = languages.find(l => l.code === lang).name;
+            showNotification(`Til ${langName} ga o'zgartirildi`, "success");
+        }
+
+        // Update All Texts - BARCHA MATNLARNI YANGILAYDI
+        function updateAllTexts() {
+            const t = translations[gameData.currentLanguage];
+            
+            // Sayt sarlavhasi
+            document.title = t.appName;
+            
+            // Yuklanish matni
+            document.getElementById('loadingText').textContent = t.loadingText;
+            
+            // Navigation labels
+            document.getElementById('navHome').textContent = t.home;
+            document.getElementById('navExchange').textContent = t.exchange;
+            document.getElementById('navCards').textContent = t.cards;
+            document.getElementById('navFriends').textContent = t.friends;
+            document.getElementById('navEarn').textContent = t.earn;
+            document.getElementById('navProfile').textContent = t.profile;
+            
+            // Page titles
+            document.getElementById('cardsPageTitle').textContent = t.cardsTitle;
+            document.getElementById('profilePageTitle').textContent = t.profileTitle;
+            document.getElementById('friendsPageTitle').textContent = t.friendsTitle;
+            document.getElementById('exchangePageTitle').textContent = t.exchangeTitle;
+            document.getElementById('earnPageTitle').textContent = t.earnTitle;
+            
+            // Stats labels
+            document.getElementById('passiveIncomeLabel').textContent = t.passiveIncome;
+            document.getElementById('cardsCountLabel').textContent = t.cardsCount;
+            document.getElementById('todayLabel').textContent = t.today;
+            document.getElementById('progressLabel').textContent = t.progress;
+            
+            // Daily challenge
+            document.getElementById('dailyChallengeTitle').textContent = t.dailyChallenge;
+            document.querySelectorAll('.streak-day')[0].innerHTML = t.day1 + '<br><small>+10k</small>';
+            document.querySelectorAll('.streak-day')[1].innerHTML = t.day2 + '<br><small>+20k</small>';
+            document.querySelectorAll('.streak-day')[2].innerHTML = t.day3 + '<br><small>+30k</small>';
+            document.querySelectorAll('.streak-day')[3].innerHTML = t.day4 + '<br><small>+40k</small>';
+            document.querySelectorAll('.streak-day')[4].innerHTML = t.day5 + '<br><small>+100k</small>';
+            document.querySelectorAll('.streak-day')[5].innerHTML = t.day6 + '<br><small>+50k</small>';
+            document.querySelectorAll('.streak-day')[6].innerHTML = t.day7 + '<br><small>+60k</small>';
+            
+            // Categories
+            document.getElementById('cardsCategory').textContent = t.cardsCategory;
+            document.getElementById('friendsCategory').textContent = t.friendsCategory;
+            document.getElementById('exchangeCategory').textContent = t.exchangeCategory;
+            document.getElementById('earnCategory').textContent = t.earnCategory;
+            
+            // Cards page categories
+            document.getElementById('asmaCategoryName').textContent = t.asmaCategory;
+            document.getElementById('prophetsCategoryName').textContent = t.prophetsCategory;
+            document.getElementById('booksCategoryName').textContent = t.booksCategory;
+            document.getElementById('quranCategoryName').textContent = t.quranCategory;
+            
+            // Profile form
+            document.getElementById('fullNameLabel').textContent = t.fullName;
+            document.getElementById('nicknameLabel').textContent = t.nickname;
+            document.getElementById('emailLabel').textContent = t.email;
+            document.getElementById('phoneLabel').textContent = t.phone;
+            document.getElementById('regionLabel').textContent = t.region;
+            document.getElementById('selectRegion').textContent = t.selectRegion;
+            document.getElementById('saveProfileText').textContent = t.save;
+            
+            // Friends page
+            document.getElementById('referralTitle').textContent = t.referralTitle;
+            document.getElementById('referralDesc').textContent = t.referralDesc;
+            document.getElementById('copyCodeText').textContent = t.copyCode;
+            
+            // Modal
+            document.getElementById('modalLevelLabel').textContent = t.level;
+            document.getElementById('modalIncomeLabel').textContent = t.income;
+            document.getElementById('modalNextLabel').textContent = t.nextLevel;
+            
+            // SOATni yangilash
+            document.getElementById('passiveIncome').textContent = gameData.passiveIncome + '/' + t.hour;
+            
+            // Exchange va Taskslarni yangilash
+            renderExchangeItems();
+            renderTasks();
+            
+            // Modal action button
+            if (gameData.selectedCard) {
+                const card = gameData.selectedCard;
+                const actionBtn = document.getElementById('modalActionBtn');
+                if (card.owned) {
+                    const nextPrice = Math.floor(card.price * 1.3 * card.level);
+                    actionBtn.innerHTML = `<i class="fas fa-arrow-up"></i> ${t.upgradeBtn} (${nextPrice.toLocaleString()} savob)`;
+                } else {
+                    actionBtn.innerHTML = `<i class="fas fa-shopping-cart"></i> ${t.buyBtn} (${card.price.toLocaleString()} savob)`;
+                }
+            }
+        }
+    </script>
+</body>
+</html>
